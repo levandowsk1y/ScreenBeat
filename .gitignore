@@ -1,0 +1,9 @@
+﻿bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.suo
+*.pfx
+*.p12
+/ScreenBeat-*-win-x64.exe
