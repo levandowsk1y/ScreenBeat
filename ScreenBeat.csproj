@@ -8,6 +8,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>packaging/ScreenBeat.ico</ApplicationIcon>
     <Version>0.2.9</Version>
+    <DefineConstants Condition="'$(PublishSingleFile)' == 'true'">$(DefineConstants);PORTABLE</DefineConstants>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/_/ScreenBeat</PathMap>
     <DefaultItemExcludes>$(DefaultItemExcludes);artifacts/**</DefaultItemExcludes>

@@ -39,6 +39,9 @@ sealed class App : Application
     {
         demo = Array.IndexOf(args, "--demo") >= 0;
         probe = Array.IndexOf(args, "--probe") >= 0;
+#if PORTABLE
+        probe |= !demo && Array.IndexOf(args, "--smoke") < 0;
+#endif
         settings = demo ? new() { Fullscreen = false } : Preferences.Load();
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
     }

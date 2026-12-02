@@ -4,7 +4,7 @@
 
 **Музыка, уведомления и заряд мыши в одном острове для Windows 11**
 
-`Windows 11 x64` · `C# и WPF` · `Версия 0.2.9`
+`Windows 11` · `C# и WPF` · `Версия 0.2.9`
 
 <img src="docs/preview.png" width="780" alt="Демонстрационные состояния ScreenBeat: музыкальный остров, карточка уведомления и индикатор заряда мыши">
 
@@ -26,10 +26,20 @@
 | Файл | Для чего |
 | --- | --- |
 | `ScreenBeat-0.2.9-win-x64.exe` | Автономный запуск музыки, индикатора заряда и демонстрационных карточек. .NET уже входит в файл. |
+| `ScreenBeat-0.2.9-win-arm64.exe` | Автономная сборка для Windows на ARM64. |
+| `ScreenBeat-0.2.9-win-x86.exe` | Автономная сборка для 32-разрядной Windows, совместимой с .NET 11. |
 | `ScreenBeat-0.2.9-win-x64.msix` | Установленная версия с доступом к системным уведомлениям и управлением автозапуском. |
 | `ScreenBeat-0.2.9-win-x64.cer` | Открытый сертификат для установки тестового MSIX. |
 
-### Установка версии с уведомлениями
+Портативные сборки рассчитаны на Windows 11 и совместимые выпуски Windows 10. Для macOS и Linux потребовалась бы отдельная версия с заменой WPF и системных API Windows.
+
+### Запуск портативного EXE
+
+1. Возьмите готовый EXE из `artifacts/portable` и скопируйте его на нужный компьютер. В меню **Параметры → Система → О системе → Тип системы** проверьте, какой файл выбрать. Для 64-разрядного Intel или AMD используйте `win-x64`, для Windows на ARM — `win-arm64`, для 32-разрядной Windows — `win-x86`.
+2. Если ScreenBeat уже запущен, нажмите правой кнопкой по его значку рядом с часами и выберите **Выход**.
+3. Дважды щёлкните по EXE. Откроется окно настроек ScreenBeat. После закрытия окна приложение останется рядом с часами. Если значок скрыт, нажмите стрелку **^**. Установка и отдельная загрузка .NET не нужны.
+
+### Установка версии с уведомлениями (MSIX, x64)
 
 1. Закройте запущенный ScreenBeat через меню в трее.
 2. Откройте **Windows PowerShell от имени администратора** в папке с файлами MSIX и CER. Пакет подписан самоподписанным тестовым сертификатом. Windows проверяет доверие к сертификату перед установкой. [Руководство Microsoft](https://learn.microsoft.com/windows/msix/package/sign-msix-package-guide)
@@ -61,12 +71,10 @@ dotnet build ScreenBeat.csproj
 dotnet run --project ScreenBeat.csproj -- --demo
 ```
 
-Автономный EXE собирается одной командой.
+Сценарий собирает автономные EXE для x64, ARM64 и x86 в папку `artifacts\portable`.
 
 ```powershell
-dotnet publish ScreenBeat.csproj -c Release -r win-x64 --self-contained `
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
-  -p:EnableCompressionInSingleFile=true -o artifacts\portable
+powershell -NoProfile -ExecutionPolicy Bypass -File .\packaging\Build-Portable.ps1
 ```
 
 Сценарий сборки подписанного тестового MSIX создаёт пакет и открытый сертификат в папке `artifacts`.
